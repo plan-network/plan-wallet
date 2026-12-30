@@ -1,0 +1,20 @@
+{
+  "name": "plancoin-2-web-wallet",
+  "version": "2.0.0",
+  "description": "PlanCoin 2.0 (PL PLAN) Official Non-Custodial Web Wallet — Tier 1/2 Mining, 2022 Claim Vault, Governance & Osmosis IBC",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "@cosmjs/crypto": "^0.39.0",
+    "@cosmjs/encoding": "^0.39.0",
+    "@cosmjs/proto-signing": "^0.39.0",
+    "@cosmjs/stargate": "^0.39.0",
+    "qrcode": "^1.5.4",
+    "vite": "^8.4.4",
+    "vite-plugin-node-polyfills": "^0.28.0"
+  }
+}

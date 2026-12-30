@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.bak
+*.bak_*
+.DS_Store
+*.log
+*.zip
+*.tar.gz
