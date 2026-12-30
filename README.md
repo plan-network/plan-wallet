@@ -1,7 +1,7 @@
 # PlanCoin 2.0 (`PLAN`) — Non-Custodial Web Wallet, Explorer & Gateway (`plan-wallet v2.0.12`)
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
-[![Live Testnet](https://img.shields.io/badge/Live_Testnet-xpl.sib--line.net-a3e635.svg)](https://xpl.sib-line.net)
+[![Live Testnet](https://img.shields.io/badge/Live_Testnet-xpl.sib--line.net-a3e635.svg)](https://wallet.plancoin.net)
 
 Official non-custodial Web Wallet, Block Explorer, and hardened RPC/REST/Supply Gateway for **PlanCoin 2.0 (`PLAN`)**.
 

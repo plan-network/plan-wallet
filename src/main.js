@@ -95,6 +95,16 @@ const I18N = {
     helpS2Li1: 'Keplr (ПК) — подключает расширение Keplr в 1 клик и сам добавляет сеть PlanCoin 2.0.',
     helpS2Li2: 'Быстрый личный кошелёк (1 клик) — мгновенно создаёт уникальный адрес plan1... прямо в браузере (удобно на iPhone и Android). Сохраните 24 слова во вкладке «Создать (24 слова)»!',
     helpS2Li3: 'Создать (24 слова) + ПИН / Войти по словам — шифрует кошелёк в браузере (AES-GCM) и позволяет переносить адрес между ПК и телефоном.',
+    helpKeplrTitle: '2.1. Пошаговая инструкция: как установить Keplr за 3 шага',
+    helpKeplrIntro: 'Keplr — это официальный бесплатный кошелёк-дополнение для браузера (Chrome, Brave, Edge) и смартфона. Он нужен для работы с биржей Osmosis. Если вы просто тестируете PlanCoin 2.0, ставить его не обязательно — войдите через «Быстрый личный кошелёк».',
+    keplrDescNoExt: 'Для быстрого входа ничего устанавливать НЕ нужно — нажмите зелёную кнопку ниже. Если хотите подключить Keplr (для биржи Osmosis), ниже есть простая инструкция в 3 шага.',
+    keplrGuideTitle: 'Что такое Keplr и как поставить за 3 шага',
+    keplrGuideIntro: 'Keplr — это бесплатный кошелёк-дополнение для браузера (Chrome, Brave, Edge) или приложение на телефон. Он нужен для работы с биржей Osmosis и всеми сетями Cosmos.',
+    keplrStep1: 'Нажмите кнопку «Скачать официальный Keplr» ниже и выберите свой браузер или смартфон.',
+    keplrStep2: 'Внутри Keplr создайте новый кошелёк и обязательно запишите секретные слова на бумагу.',
+    keplrStep3: 'Вернитесь сюда и обновите страницу — кнопка «Подключить Keplr в 1 клик» сама добавит сеть PlanCoin 2.0.',
+    btnInstallKeplr: 'Скачать официальный Keplr (keplr.app)',
+    btnOpenKeplrHelp: 'Открыть полную справку',
     helpS3Title: '3. Что делает каждая вкладка и кнопка',
     helpS3Li1: 'Кошелёк — баланс, кнопка «+100 PLAN Кран» (бесплатные тестовые монеты раз в 20 сек), перевод за 5 сек, QR-код получения, история входящих и исходящих операций.',
     helpS3Li2: 'Тестовое делегирование — от 1 PLAN. «Включить делегирование» ставит монеты на валидатор, «Реинвест» вручную забирает награды и докладывает в работу (в обычном кошельке раз в 12 ч, без авто-ботов), «Забрать награды» переводит их на баланс, «Вывести (21 день)» запускает разморозку.',
@@ -259,7 +269,7 @@ const I18N = {
     msgTxFailed: 'Ошибка',
     toastCopied: 'Скопировано',
     toastCopyErr: 'Не удалось скопировать — выделите текст вручную',
-    toastInstallKeplr: 'Расширение Keplr не найдено. На телефоне используйте «Быстрый личный кошелёк» или «Создать (24 слова)».',
+    toastInstallKeplr: 'Keplr ещё не установлен — откройте инструкцию «3 шага» ниже или войдите сразу через «Быстрый личный кошелёк».',
     toastKeplrOk: 'Keplr подключён к',
     toastQuickCreated: 'Создан временный кошелёк! Он переживёт обновление вкладки — сохраните 24 слова и ПИН.',
     toastSavedPermanent: 'Кошелёк зашифрован и сохранён в браузере навсегда!',
@@ -377,6 +387,16 @@ const I18N = {
     helpS2Li1: 'Keplr (Desktop) — connects the Keplr extension in 1 click and auto-adds PlanCoin 2.0.',
     helpS2Li2: 'Quick Personal Wallet (1 Click) — instantly creates a unique plan1... address in your browser (ideal on iPhone/Android). Back up your 24 words under Create (24 words)!',
     helpS2Li3: 'Create (24 words) + PIN / Import Seed — encrypts your wallet locally (AES-GCM) and lets you restore across devices.',
+    helpKeplrTitle: '2.1. Step-by-step guide: install Keplr in 3 steps',
+    helpKeplrIntro: 'Keplr is the official free browser extension (Chrome, Brave, Edge) and mobile wallet required for Osmosis DEX. For quick testing of PlanCoin 2.0 you do not need to install anything — use Quick Personal Wallet.',
+    keplrDescNoExt: 'No installation required — click the green button below to enter right away. If you want to use Keplr (for Osmosis DEX), follow the 3-step guide below.',
+    keplrGuideTitle: 'What is Keplr and how to install it in 3 steps',
+    keplrGuideIntro: 'Keplr is a free browser add-on (Chrome, Brave, Edge) and mobile app used across Osmosis DEX and all Cosmos networks.',
+    keplrStep1: 'Click "Download official Keplr" below and choose your browser or phone.',
+    keplrStep2: 'Create a new wallet inside Keplr and safely write down your recovery phrase on paper.',
+    keplrStep3: 'Return here and refresh the page — "Connect Keplr (1 Click)" will add PlanCoin 2.0 automatically.',
+    btnInstallKeplr: 'Download official Keplr (keplr.app)',
+    btnOpenKeplrHelp: 'Open full guide',
     helpS3Title: '3. Tabs & buttons overview',
     helpS3Li1: 'Wallet — balance, +100 PLAN Faucet (every 20s), 5s transfer, Receive QR, incoming & outgoing history.',
     helpS3Li2: 'Testnet Delegation — from 1 PLAN. Delegate assigns tokens to a validator, Compound manually claims & restakes in 1 tx (once every 12h in regular wallets, no auto-bots), Claim Rewards withdraws yield, Unstake (21d) starts unbonding.',
@@ -541,7 +561,7 @@ const I18N = {
     msgTxFailed: 'Failed',
     toastCopied: 'Copied',
     toastCopyErr: 'Copy failed — please copy manually',
-    toastInstallKeplr: 'Keplr extension not detected. On mobile, use Quick Personal Wallet or Create (24 words).',
+    toastInstallKeplr: 'Keplr is not installed yet — check the 3-step guide below or enter immediately via Quick Personal Wallet.',
     toastKeplrOk: 'Keplr connected to',
     toastQuickCreated: 'Temporary wallet created! Survives refresh — back up your 24 words & PIN.',
     toastSavedPermanent: 'Wallet encrypted & permanently saved in browser!',
@@ -659,6 +679,16 @@ const I18N = {
     helpS2Li1: 'Keplr（电脑端）— 一键连接 Keplr 插件并自动添加 PlanCoin 2.0 网络。',
     helpS2Li2: '快捷个人钱包（一键生成）— 在浏览器内立即创建专属 plan1... 地址（推荐手机端）。请在“创建 (24 助记词)”中备份助记词！',
     helpS2Li3: '创建 (24 助记词) + PIN / 助记词导入 — 本地加密存储 (AES-GCM)，支持在电脑与手机间恢复。',
+    helpKeplrTitle: '2.1. 新手指南：3 步安装 Keplr 钱包',
+    helpKeplrIntro: 'Keplr 是官方免费的浏览器插件（Chrome、Brave、Edge）与手机钱包，用于连接 Osmosis 交易所。如仅体验 PlanCoin 2.0，无需安装任何插件，直接使用“快捷个人钱包”即可。',
+    keplrDescNoExt: '无需安装任何插件，直接点击下方绿色按钮即可立即进入。如需连接 Keplr（用于 Osmosis 交易所），请查看下方 3 步简易指南。',
+    keplrGuideTitle: '什么是 Keplr 以及如何 3 步安装',
+    keplrGuideIntro: 'Keplr 是适用于 Chrome、Brave、Edge 浏览器与手机的免费 Cosmos 官方生态钱包，用于连接 Osmosis 去中心化交易所。',
+    keplrStep1: '点击下方“下载官方 Keplr”按钮并选择您的浏览器或手机系统。',
+    keplrStep2: '在 Keplr 内创建新钱包，并务必用纸笔安全抄写助记词。',
+    keplrStep3: '返回本页并刷新，点击“一键连接 Keplr”即可自动添加 PlanCoin 2.0 网络。',
+    btnInstallKeplr: '下载官方 Keplr (keplr.app)',
+    btnOpenKeplrHelp: '查看完整帮助',
     helpS3Title: '3. 各标签页与按钮说明',
     helpS3Li1: '钱包与委托 — 余额、+100 水龙头（每 20 秒一次）、5 秒转账、收款二维码、收发历史记录。',
     helpS3Li2: '测试网委托 — 1 PLAN 起。“开启委托”委托至验证节点、“一键复投”手动领收益并复投（普通钱包每12小时一次，无自动机器人）、“领取收益”提至余额、“解绑提取 (21天)”开始解绑。',
@@ -823,7 +853,7 @@ const I18N = {
     msgTxFailed: '失败',
     toastCopied: '已复制',
     toastCopyErr: '复制失败，请手动选中复制',
-    toastInstallKeplr: '未检测到 Keplr 插件，手机端请使用“快捷个人钱包”或“创建 (24 助记词)”。',
+    toastInstallKeplr: '尚未安装 Keplr — 请查看下方 3 步安装指南，或直接使用“快捷个人钱包”进入。',
     toastKeplrOk: 'Keplr 已连接至',
     toastQuickCreated: '已创建临时钱包！刷新不丢失，请尽快备份 24 词并设置 PIN。',
     toastSavedPermanent: '钱包已加密并永久保存至浏览器！',
@@ -1759,6 +1789,11 @@ async function generatePendingWallet() {
 
 async function connectKeplr() {
   if (!window.keplr) {
+    const helper = $('keplrHelperCard');
+    if (helper) {
+      helper.hidden = false;
+      helper.open = true;
+    }
     showToast(t('toastInstallKeplr'));
     return;
   }
@@ -2258,6 +2293,35 @@ function selectStakingTab(tabName = 'delegate') {
   }
 }
 
+function syncKeplrUiState() {
+  const hasKeplr = Boolean(window.keplr);
+  const stack = $('walletDoorStack');
+  const keplrBtn = $('connectKeplrBtn');
+  const quickRow = $('quickWalletRow');
+  const quickBtn = $('quickCreateWalletBtn');
+  const helper = $('keplrHelperCard');
+  const desc = $('keplrDialogDesc');
+  if (!stack || !keplrBtn || !quickRow || !quickBtn) return;
+
+  if (hasKeplr) {
+    stack.prepend(keplrBtn);
+    keplrBtn.classList.add('btn-primary-lime');
+    keplrBtn.classList.remove('btn-ghost');
+    quickBtn.classList.add('btn-secondary-blue');
+    quickBtn.classList.remove('btn-primary-lime');
+    if (helper) helper.hidden = true;
+    if (desc) desc.textContent = t('keplrDesc');
+  } else {
+    stack.prepend(quickRow);
+    quickBtn.classList.add('btn-primary-lime');
+    quickBtn.classList.remove('btn-secondary-blue');
+    keplrBtn.classList.add('btn-ghost');
+    keplrBtn.classList.remove('btn-primary-lime');
+    if (helper) helper.hidden = false;
+    if (desc) desc.textContent = t('keplrDescNoExt');
+  }
+}
+
 function openWalletDialogOnTab(tabName = 'keplr') {
   document.querySelectorAll('.dtab[data-wtab]').forEach((x) => {
     x.classList.toggle('is-active', x.dataset.wtab === tabName);
@@ -2265,6 +2329,7 @@ function openWalletDialogOnTab(tabName = 'keplr') {
   for (const p of document.querySelectorAll('.dtab-panel[data-wpanel]')) {
     p.hidden = p.dataset.wpanel !== tabName;
   }
+  syncKeplrUiState();
   $('unlockPinRow').hidden = true;
   $('walletDialog').showModal();
 }
@@ -2277,6 +2342,11 @@ function openWalletDialogOnTab(tabName = 'keplr') {
     $('helpDialog').showModal();
   });
   $('connectKeplrBtn').addEventListener('click', () => connectKeplr().catch((e) => showToast(e.message)));
+  $('openHelpFromKeplrBtn')?.addEventListener('click', () => {
+    $('walletDialog').close();
+    $('helpDialog').showModal();
+    $('helpKeplrSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
   $('quickCreateWalletBtn').addEventListener('click', async () => {
     try {
       await generatePendingWallet();

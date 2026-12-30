@@ -1046,6 +1046,65 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .feed-row.is-clickable:hover { background: rgba(56, 189, 248, 0.09); border-color: rgba(56, 189, 248, 0.35); }
 .text-cyan { color: var(--cyan); }
 
+/* Smart Keplr 3-step helper card (v2.0.13) */
+.keplr-helper-card {
+  margin-block-start: 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  background: rgba(8, 18, 34, 0.72);
+  overflow: hidden;
+}
+.keplr-helper-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--cyan);
+  cursor: pointer;
+  user-select: none;
+}
+.keplr-helper-summary::-webkit-details-marker { display: none; }
+.keplr-helper-summary:hover { background: rgba(56, 189, 248, 0.08); }
+.keplr-helper-body {
+  padding: 2px 14px 14px 14px;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+.keplr-helper-intro {
+  margin: 10px 0 8px 0;
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: var(--muted);
+}
+.keplr-step-list {
+  margin: 0 0 12px 0;
+  padding-inline-start: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+.keplr-helper-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.btn-sm-link {
+  flex: 1 1 160px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 38px;
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  text-decoration: none;
+  text-align: center;
+  border-radius: 10px;
+}
+
 @media (max-width: 640px) {
   .explorer-search-bar { flex-direction: column; }
   .receipt-grid { grid-template-columns: 1fr; }

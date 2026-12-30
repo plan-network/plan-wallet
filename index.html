@@ -557,16 +557,34 @@
     </div>
 
     <div class="dtab-panel" data-wpanel="keplr">
-      <p class="dialog-desc" data-i18n="keplrDesc">Подключите расширение Keplr в 1 клик (сеть PlanCoin 2.0 добавится автоматически) либо создайте личный кошелёк из 24 слов. На смартфоне удобно войти через «Быстрый личный кошелёк».</p>
-      <div class="door-stack">
+      <p class="dialog-desc" id="keplrDialogDesc" data-i18n="keplrDesc">Подключите расширение Keplr в 1 клик (сеть PlanCoin 2.0 добавится автоматически) либо создайте личный кошелёк из 24 слов. На смартфоне удобно войти через «Быстрый личный кошелёк».</p>
+      <div class="door-stack" id="walletDoorStack">
         <button type="button" class="btn-primary-lime btn-full" id="connectKeplrBtn" data-i18n="btnConnectKeplr">Подключить Keplr в 1 клик</button>
-        <div class="btn-with-help">
+        <div class="btn-with-help" id="quickWalletRow">
           <button type="button" class="btn-secondary-blue btn-full" id="quickCreateWalletBtn" data-i18n="btnQuickPersonal">Быстрый личный кошелёк (1 клик)</button>
           <button type="button" class="help-dot" data-tip-i18n="tipQuickWallet" aria-label="?">?</button>
         </div>
         <button type="button" class="btn-ghost btn-full" id="unlockSavedBtn" hidden data-i18n="btnUnlockSaved">Открыть сохранённый в браузере кошелёк</button>
         <button type="button" class="btn-danger-ghost btn-full" id="disconnectBtn" hidden data-i18n="btnDisconnect">Выйти из кошелька</button>
       </div>
+      <details class="keplr-helper-card" id="keplrHelperCard" hidden>
+        <summary class="keplr-helper-summary">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M10 9v5M10 6.2h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span data-i18n="keplrGuideTitle">Что такое Keplr и как поставить за 3 шага</span>
+        </summary>
+        <div class="keplr-helper-body">
+          <p class="keplr-helper-intro" data-i18n="keplrGuideIntro">Keplr — это бесплатный кошелёк-дополнение для браузера (Chrome, Brave, Edge) или приложение на телефон. Он нужен для работы с биржей Osmosis и всеми сетями Cosmos.</p>
+          <ol class="keplr-step-list">
+            <li data-i18n="keplrStep1">Нажмите кнопку «Скачать официальный Keplr» ниже и выберите свой браузер или смартфон.</li>
+            <li data-i18n="keplrStep2">Внутри Keplr создайте новый кошелёк и обязательно запишите секретные слова на бумагу.</li>
+            <li data-i18n="keplrStep3">Вернитесь сюда и обновите страницу — кнопка «Подключить Keplr в 1 клик» сама добавит сеть PlanCoin 2.0.</li>
+          </ol>
+          <div class="keplr-helper-actions">
+            <a href="https://www.keplr.app/get" target="_blank" rel="noopener noreferrer" class="btn-secondary-blue btn-sm-link" data-i18n="btnInstallKeplr">Скачать официальный Keplr (keplr.app)</a>
+            <button type="button" class="btn-ghost btn-sm-link" id="openHelpFromKeplrBtn" data-i18n="btnOpenKeplrHelp">Открыть полную справку</button>
+          </div>
+        </div>
+      </details>
     </div>
 
     <div class="dtab-panel" data-wpanel="create" hidden>
@@ -733,6 +751,17 @@
           <li data-i18n="helpS2Li2">Быстрый личный кошелёк (1 клик) — мгновенно создаёт уникальный адрес plan1... прямо в браузере (удобно на iPhone и Android). Сохраните 24 слова во вкладке «Создать (24 слова)»!</li>
           <li data-i18n="helpS2Li3">Создать (24 слова) + ПИН / Войти по словам — шифрует кошелёк в браузере (AES-GCM) и позволяет переносить адрес между ПК и телефоном.</li>
         </ul>
+      </section>
+
+      <section class="guide-section" id="helpKeplrSection">
+        <h3 data-i18n="helpKeplrTitle">2.1. Пошаговая инструкция: как установить Keplr за 3 шага</h3>
+        <p data-i18n="helpKeplrIntro">Keplr — это официальный бесплатный кошелёк-дополнение для браузера (Chrome, Brave, Edge) и смартфона. Он нужен для работы с биржей Osmosis. Если вы просто тестируете PlanCoin 2.0, ставить его не обязательно — войдите через «Быстрый личный кошелёк».</p>
+        <ol class="guide-list">
+          <li data-i18n="keplrStep1">Нажмите кнопку «Скачать официальный Keplr» ниже и выберите свой браузер или смартфон.</li>
+          <li data-i18n="keplrStep2">Внутри Keplr создайте новый кошелёк и обязательно запишите секретные слова на бумагу.</li>
+          <li data-i18n="keplrStep3">Вернитесь сюда и обновите страницу — кнопка «Подключить Keplr в 1 клик» сама добавит сеть PlanCoin 2.0.</li>
+        </ol>
+        <p><a href="https://www.keplr.app/get" target="_blank" rel="noopener noreferrer" class="addr-link" data-i18n="btnInstallKeplr">Скачать официальный Keplr (keplr.app)</a></p>
       </section>
 
       <section class="guide-section">
