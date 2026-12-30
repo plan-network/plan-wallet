@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#040710">
+  <title>PlanCoin 2.0 (PLAN) — Official Web Wallet &amp; Validator Hub</title>
+  <link rel="icon" type="image/png" href="/plancoin-canon-64.png">
+  <link rel="apple-touch-icon" href="/plancoin-canon-256.png">
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-sapphire"></div>
+    <div class="orb orb-lime"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-cluster">
+        <a href="#wallet" class="brand-logo" id="brandHomeLink" aria-label="PlanCoin 2.0 PLAN">
+          <img class="brand-mark brand-mark-coin" src="/plancoin-canon-64.png" alt="PlanCoin 2.0" width="38" height="38">
+          <div class="brand-text-wrap">
+            <span class="brand-word">PlanCoin <span class="brand-v2">2.0</span></span>
+            <span class="brand-sub">PLAN NETWORK</span>
+          </div>
+        </a>
+        <span class="net-pill" id="netStatusPill" tabindex="0" data-tip-i18n="tipNetPill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="netStatusText">PLAN • 5.0s</span>
+        </span>
+      </div>
+
+      <nav class="main-nav" aria-label="Primary">
+        <button type="button" class="nav-tab is-active" data-view="wallet" data-i18n="navWallet" data-tip-i18n="tipNavWallet">Кошелёк</button>
+        <button type="button" class="nav-tab" data-view="claim" data-i18n="navClaim" data-tip-i18n="tipNavClaim">Возврат 2022</button>
+        <button type="button" class="nav-tab" data-view="gov" data-i18n="navGov" data-tip-i18n="tipNavGov">Голосование</button>
+        <button type="button" class="nav-tab" data-view="bridge" data-i18n="navBridge" data-tip-i18n="tipNavBridge">Биржа Osmosis</button>
+        <button type="button" class="nav-tab" data-view="explorer" data-i18n="navExplorer" data-tip-i18n="tipNavExplorer">Эксплорер</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="help-chip" id="openHelpBtn" data-tip-i18n="tipHelpBtn">
+          <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M7.8 7.8C7.8 6.5 8.8 5.7 10 5.7C11.3 5.7 12.2 6.4 12.2 7.5C12.2 8.8 10.6 9.1 10.2 10.2V10.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="10" cy="13.7" r="0.9" fill="currentColor"/>
+          </svg>
+          <span data-i18n="btnHelp">Справка</span>
+        </button>
+
+        <button type="button" class="wallet-chip" id="openWalletModalBtn" data-tip-i18n="tipConnectBtn">
+          <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <rect x="2.5" y="4.5" width="15" height="11" rx="2.5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M13 10H17.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="13.2" cy="10" r="1.1" fill="currentColor"/>
+          </svg>
+          <span id="headerWalletLabel" data-i18n="connectWallet">Подключить</span>
+        </button>
+
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn is-active" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh">中文</button>
+        </div>
+      </div>
+    </div>
+    <div class="laser-seam" aria-hidden="true"></div>
+  </header>
+
+  <main class="shell">
+    <!-- ==================== VIEW 1: WALLET & TIER-1 MINING ==================== -->
+    <section class="view-panel" id="view-wallet">
+      <div class="hero-grid">
+        <!-- Left Card: Tier-1 Instant Wallet Mining -->
+        <article class="glass-panel side-card">
+          <div class="card-head">
+            <span class="glass-tile tile-lime">
+              <svg class="icon-md" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M13 2L4 14H12L11 22L20 10H12L13 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <div class="card-head-text">
+              <div class="label-with-help">
+                <h2 class="card-title" data-i18n="tier1Title">Тестовое делегирование</h2>
+                <button type="button" class="help-dot" data-tip-i18n="tipTier1Card" aria-label="?">?</button>
+              </div>
+              <small class="muted" data-i18n="tier1Sub">Уровень 1 • от 1 PLAN • Keplr 100%</small>
+            </div>
+          </div>
+
+          <div class="apy-row">
+            <div class="apy-value"><span id="tier1MonthlyVal">1.16</span>% <span class="apy-unit" data-i18n="perMonth">/ мес</span></div>
+            <span class="badge-outline" id="tier1AprBadge">13.9% APR</span>
+          </div>
+
+          <div class="stat-stack">
+            <div class="mini-stat-row">
+              <span class="muted" data-i18n="stakedNowLbl">В делегировании сейчас:</span>
+              <strong class="mono-num" id="delegatedBalance">0.00 PLAN</strong>
+            </div>
+            <div class="mini-stat-row" id="unbondingRow" hidden>
+              <span class="muted" data-i18n="unbondingLbl">Размораживается (21 дн.):</span>
+              <strong class="mono-num text-blue" id="unbondingBalance">0.00 PLAN</strong>
+            </div>
+            <div class="mini-stat-row">
+              <span class="muted" data-i18n="pendingRewardLbl">Награды к сбору:</span>
+              <strong class="mono-num text-lime" id="pendingStakingRewards">+0.000000 PLAN</strong>
+            </div>
+          </div>
+
+          <label class="toggle-row" for="autoMineToggle" data-tip-i18n="tipAutoMine">
+            <span data-i18n="autoMineLbl">Авто-подсказка делегирования после крана</span>
+            <input type="checkbox" id="autoMineToggle" checked>
+          </label>
+
+          <div class="btn-pair">
+            <button type="button" class="btn-primary-lime" id="openStakingBtn" data-tip-i18n="tipStartMining">
+              <svg class="btn-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M9.2 1.5L3.3 9H8L6.8 14.5L12.7 7H8L9.2 1.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              <span data-i18n="btnStartMining">Делегировать</span>
+            </button>
+            <button type="button" class="btn-secondary-blue" id="reinvestOneClickBtn" data-tip-i18n="tipReinvest">
+              <svg class="btn-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 6.5A5 5 0 0 0 4.3 4.3L3 5.5M3 2.5V5.5H6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 9.5A5 5 0 0 0 11.7 11.7L13 10.5M13 13.5V10.5H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span data-i18n="btnReinvest1Click">Реинвест</span>
+            </button>
+          </div>
+          <button type="button" class="btn-ghost btn-full btn-compact-top" id="claimRewardsBtn" data-i18n="btnClaimRewards" data-tip-i18n="tipClaimRewards">Забрать награды</button>
+        </article>
+
+        <!-- Center Hero Card: Main PLAN Balance -->
+        <article class="glass-panel hero-card">
+          <div class="hero-coin-stage" aria-hidden="true">
+            <div class="hero-orbit-ring"></div>
+            <picture>
+              <source srcset="/plancoin-hero-512.webp" type="image/webp">
+              <img class="hero-coin-img" src="/plancoin-hero-512.png" alt="PlanCoin 2.0" width="74" height="74">
+            </picture>
+          </div>
+
+          <div class="continuity-pill">
+            <svg class="icon-xs" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 1.5L13.5 4.2V8.4C13.5 11.6 11.1 13.9 8 14.7C4.9 13.9 2.5 11.6 2.5 8.4V4.2L8 1.5Z" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M5.5 8.2L7.2 9.9L10.8 6.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span data-i18n="continuityBadge">Официальное правопреемство 1:1 (PLA / XPL → PLAN)</span>
+          </div>
+
+          <div class="temp-session-banner" id="tempSessionBanner" hidden>
+            <span class="temp-banner-text" data-i18n="tempBannerText">Временный режим: переживает обновление вкладки, но пропадёт при закрытии браузера. Сохраните 24 слова и ПИН!</span>
+            <button type="button" class="btn-temp-save" id="saveTempWalletBtn" data-i18n="btnSaveTempWallet">Сохранить 24 слова и ПИН</button>
+          </div>
+
+          <div class="hero-kicker-row">
+            <h1 class="hero-kicker" data-i18n="balanceLabel">Свободный баланс PlanCoin 2.0</h1>
+            <button type="button" class="privacy-eye-btn" id="togglePrivacyBtn" data-tip-i18n="tipPrivacyEye" aria-label="Toggle balance visibility" aria-pressed="false">
+              <svg class="icon-sm eye-open" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M2.2 10C3.8 6.5 6.7 4.7 10 4.7C13.3 4.7 16.2 6.5 17.8 10C16.2 13.5 13.3 15.3 10 15.3C6.7 15.3 3.8 13.5 2.2 10Z" stroke="currentColor" stroke-width="1.6"/>
+                <circle cx="10" cy="10" r="2.6" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+              <svg class="icon-sm eye-closed" viewBox="0 0 20 20" fill="none" aria-hidden="true" hidden>
+                <path d="M3 3L17 17M8.2 8.4A2.5 2.5 0 0 0 11.6 11.8M5.2 6.2C3.9 7.2 2.9 8.5 2.2 10C3.8 13.5 6.7 15.3 10 15.3C11.4 15.3 12.7 14.9 13.9 14.3M8.5 4.9C9 4.8 9.5 4.7 10 4.7C13.3 4.7 16.2 6.5 17.8 10C17.2 11.2 16.5 12.2 15.6 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+          <div class="hero-balance is-disconnected" id="mainBalance">— — <span class="ticker">PLAN</span></div>
+
+          <div class="hero-subline">
+            <span class="live-tag" id="heroLiveBlock">Блок #— • 5 сек</span>
+            <span class="sep-dot" aria-hidden="true">•</span>
+            <span id="heroWalletMode" data-i18n="walletNotConnected">Кошелёк не подключён</span>
+          </div>
+          <div class="block-laser-track" role="presentation" aria-hidden="true">
+            <div class="block-laser-fill" id="blockLaserFill"></div>
+          </div>
+
+          <button type="button" class="address-pill" id="copyAddressBtn" data-tip-i18n="tipCopyAddr">
+            <span class="mono-addr" id="heroAddressText" data-i18n="connectPrompt">Нажмите «Подключить» для входа</span>
+            <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <rect x="7" y="7" width="9" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M5 13H4.5C3.67 13 3 12.33 3 11.5V4.5C3 3.67 3.67 3 4.5 3H11.5C12.33 3 13 3.67 13 4.5V5" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </button>
+
+          <div class="hero-actions-desktop">
+            <button type="button" class="btn-primary-lime" id="focusSendBtn" data-i18n="btnSendPlan" data-tip-i18n="tipSendBtn">Отправить PLAN</button>
+            <button type="button" class="btn-secondary-blue" id="openReceiveBtn" data-i18n="btnReceiveQr" data-tip-i18n="tipReceiveBtn">Получить (QR)</button>
+            <button type="button" class="btn-ghost" id="faucetBtn" data-i18n="btnFaucet" data-tip-i18n="tipFaucetBtn">+100 PLAN Кран</button>
+          </div>
+        </article>
+
+        <!-- Right Card: Direct Osmosis DEX & Governance Shortcut -->
+        <article class="glass-panel side-card">
+          <div class="card-head">
+            <span class="glass-tile tile-blue">
+              <svg class="icon-md" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7 8H17M17 8L13.5 4.5M17 8L13.5 11.5M17 16H7M7 16L10.5 12.5M7 16L10.5 19.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <div>
+              <h2 class="card-title" data-i18n="tier2CardTitle">Биржа Osmosis и Мост IBC</h2>
+              <small class="muted" data-i18n="tier2CardSub">Прямой обмен PLAN ⇄ USDC без посредников</small>
+            </div>
+          </div>
+
+          <div class="apy-row">
+            <div class="apy-value text-blue">IBC <span class="apy-unit">v8.8.0</span></div>
+            <span class="badge-blue" data-i18n="gateBadge">PLAN / USDC</span>
+          </div>
+
+          <p class="card-meta" data-i18n="tier2Explain">Отправляйте монеты PLAN напрямую на децентрализованную биржу Osmosis либо управляйте параметрами сети через открытое голосование держателей.</p>
+
+          <button type="button" class="btn-ghost btn-full" data-jump-view="bridge">
+            <span data-i18n="openValidatorPool">Открыть мост на биржу</span>
+            <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4 10H16M16 10L11.5 5.5M16 10L11.5 14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </article>
+      </div>
+
+      <!-- Row 2: Quick Send + Recent Activity -->
+      <div class="workspace-grid">
+        <article class="glass-panel send-panel" id="section-send">
+          <div class="panel-header-compact">
+            <span class="glass-tile tile-lime">
+              <svg class="icon-md" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M21 3L10 14M21 3L14 21L10 14M21 3L3 10L10 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <div>
+              <h2 class="panel-title" data-i18n="quickSendTitle">Мгновенный перевод PLAN</h2>
+              <p class="panel-sub" data-i18n="quickSendSub">Подпись строго внутри вашего устройства (BIP-39 / Keplr)</p>
+            </div>
+          </div>
+
+          <form id="sendForm" class="send-form" novalidate>
+            <div class="field">
+              <label for="sendRecipient" data-i18n="lblRecipient">Адрес получателя (plan1...)</label>
+              <div class="input-with-scan">
+                <input id="sendRecipient" name="recipient" type="text" placeholder="plan1..." spellcheck="false" required>
+                <button type="button" class="scan-qr-btn" id="scanQrBtn" data-tip-i18n="tipScanQr" aria-label="Scan QR">
+                  <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M3 7V5C3 3.9 3.9 3 5 3H7M13 3H15C16.1 3 17 3.9 17 5V7M17 13V15C17 16.1 16.1 17 15 17H13M7 17H5C3.9 17 3 16.1 3 15V13" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/>
+                    <path d="M5.5 10H14.5" stroke="#a3e635" stroke-width="1.7" stroke-linecap="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="sendAmount" data-i18n="lblAmount">Сумма PLAN</label>
+              <div class="input-with-addon">
+                <input id="sendAmount" name="amount" type="number" step="0.000001" min="0.000001" placeholder="0.00" required>
+                <span class="addon-ticker">PLAN</span>
+                <button type="button" class="addon-max" id="maxAmountBtn">MAX</button>
+              </div>
+              <div class="pct-row" role="group" aria-label="Quick amount">
+                <button type="button" class="pct-chip" data-send-pct="0.25">25%</button>
+                <button type="button" class="pct-chip" data-send-pct="0.5">50%</button>
+                <button type="button" class="pct-chip" data-send-pct="0.75">75%</button>
+                <button type="button" class="pct-chip pct-chip-max" data-send-pct="1">MAX</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="label-with-help">
+                <label for="sendMemo" data-i18n="lblMemo">Примечание (Memo)</label>
+                <button type="button" class="help-dot" data-tip-i18n="tipMemoField" aria-label="?">?</button>
+              </div>
+              <input id="sendMemo" name="memo" type="text" data-i18n-placeholder="memoPh" placeholder="Необязательно" maxlength="140">
+            </div>
+
+            <div class="fee-note">
+              <span class="label-with-help">
+                <span data-i18n="feeLabel">Комиссия сети:</span>
+                <button type="button" class="help-dot" data-tip-i18n="tipFeeField" aria-label="?">?</button>
+              </span>
+              <strong class="mono-num">0.002 PLAN</strong>
+            </div>
+
+            <button type="submit" class="btn-gradient-send btn-full" id="sendSubmitBtn" data-i18n="btnSignAndSend">Подписать и отправить</button>
+            <div class="tx-result" id="sendStatusBox" hidden></div>
+          </form>
+        </article>
+
+        <article class="glass-panel feed-panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title" data-i18n="recentTxTitle">История операций кошелька</h2>
+              <div class="network-kpis">
+                <span><small data-i18n="kpiHeight">Высота:</small> <strong class="mono-num" id="kpiHeight">#—</strong></span>
+                <span><small data-i18n="kpiSupply">В делегировании сети:</small> <strong class="mono-num" id="kpiBonded">— PLAN</strong></span>
+                <span><small data-i18n="kpiVals">Узлы 24/7:</small> <strong class="mono-num" id="kpiVals">—</strong></span>
+              </div>
+            </div>
+          </div>
+          <div class="feed-list" id="txFeedList" role="region" aria-live="polite"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: 2022 CLAIM VAULT (x/claim) ==================== -->
+    <section class="view-panel" id="view-claim" hidden>
+      <div class="section-banner glass-panel">
+        <div>
+          <span class="kicker-tag" data-i18n="claimKicker">МОДУЛЬ X/CLAIM • СРЕЗ БАЗЫ ДО АПРЕЛЯ 2022 (1:1)</span>
+          <h2 class="banner-title" data-i18n="claimHeader">Управляемый и Майнящий Фонд Возврата (4 000 000 PLAN)</h2>
+          <p class="banner-desc" data-i18n="claimDesc">Все монеты Фонда Возврата активно работают на валидаторах сети, добывая ликвидность в Стратегический Резерв. Выплаты держателям 2022 года идут плавно в течение 3 лет (12 кварталов) либо ускоряются 1:1 через работу Оператором. Авто-сжигания нет.</p>
+        </div>
+        <div class="kpi-cluster">
+          <div class="kpi-box">
+            <div class="label-with-help">
+              <small data-i18n="claimStakedLbl">Фонд в тестовом делегировании</small>
+              <button type="button" class="help-dot" data-tip-i18n="tipClaimStaked" aria-label="?">?</button>
+            </div>
+            <strong class="mono-num text-lime" id="claimVaultStaked">0 PLAN</strong>
+          </div>
+          <div class="kpi-box">
+            <div class="label-with-help">
+              <small data-i18n="claimBufferLbl">Жидкий буфер выдачи</small>
+              <button type="button" class="help-dot" data-tip-i18n="tipClaimBuffer" aria-label="?">?</button>
+            </div>
+            <strong class="mono-num text-blue" id="claimVaultLiquid">0 PLAN</strong>
+          </div>
+          <div class="kpi-box">
+            <small data-i18n="claimPaidLbl">Уже выдано на руки</small>
+            <strong class="mono-num" id="claimTotalPaid">0 PLAN</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <article class="glass-panel send-panel">
+          <h3 class="panel-title" data-i18n="myClaimCardTitle">Мой паспорт возврата 2022</h3>
+          <div class="stat-stack" id="myClaimDetails">
+            <div class="mini-stat-row"><span class="muted">ID 2022:</span> <strong class="mono-num" id="claimLegacyId">—</strong></div>
+            <div class="mini-stat-row"><span class="muted" data-i18n="claimTotalLbl">Начислено 1:1:</span> <strong class="mono-num" id="claimTotalUser">0.00 PLAN</strong></div>
+            <div class="mini-stat-row"><span class="muted" data-i18n="claimVestedLbl">Разморожено по графику (3 года):</span> <strong class="mono-num" id="claimVestedUser">0.00 PLAN</strong></div>
+            <div class="mini-stat-row"><span class="muted" data-i18n="claimOpLbl">Разморожено работой Оператора:</span> <strong class="mono-num text-blue" id="claimOpUser">0.00 PLAN</strong></div>
+            <div class="mini-stat-row"><span class="muted" data-i18n="claimAlreadyLbl">Уже получено:</span> <strong class="mono-num" id="claimClaimedUser">0.00 PLAN</strong></div>
+            <div class="mini-stat-row highlight-row"><span data-i18n="claimReadyLbl">Доступно к выводу сейчас:</span> <strong class="mono-num text-lime" id="claimReadyUser">0.00 PLAN</strong></div>
+          </div>
+          <button type="button" class="btn-primary-lime btn-full" id="claimUnlockedBtn" data-i18n="btnClaimNow" data-tip-i18n="tipClaimNow">Получить размороженные PLAN</button>
+          <div class="tx-result" id="claimTxResult" hidden></div>
+        </article>
+
+        <article class="glass-panel feed-panel">
+          <h3 class="panel-title" data-i18n="claimRulesTitle">Как ускорить разморозку своего баланса 2022</h3>
+          <div class="steps-list">
+            <div class="step-item">
+              <span class="step-badge">1</span>
+              <div>
+                <strong data-i18n="cStep1Title">Базовый трёхлетний график (12 кварталов)</strong>
+                <p data-i18n="cStep1Desc">Каждые 90 дней автоматически открывается 1/12 подтверждённого баланса 2022 года — без обвала биржевого курса и паники.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-badge">2</span>
+              <div>
+                <strong data-i18n="cStep2Title">Ускорение 1:1 через статус Оператора экосистемы</strong>
+                <p data-i18n="cStep2Desc">Подтверждённые операторы экосистемы получают ускоренную разморозку 1:1 за реальную работу и поддержку сети.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-badge">3</span>
+              <div>
+                <strong data-i18n="cStep3Title">Ноль авто-сжигания — 100% в Стратегический Резерв</strong>
+                <p data-i18n="cStep3Desc">Ни одна монета не уничтожается автоматически: свободные резервы работают на устойчивость курса и обеспечение сообщества.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: NETWORK GOVERNANCE (x/gov) ==================== -->
+    <section class="view-panel" id="view-gov" hidden>
+      <div class="section-banner glass-panel">
+        <div>
+          <span class="kicker-tag" data-i18n="govKicker">МОДУЛЬ COSMOS X/GOV • ОНЧЕЙН-ДЕМОКРАТИЯ</span>
+          <h2 class="banner-title" data-i18n="govHeader">Голосование Сети и Регулятор Эмиссии (до 0%)</h2>
+          <p class="banner-desc" data-i18n="govDesc">Держатели застейканных PLAN и валидаторы напрямую голосуют за параметры сети, плавное снижение ставки эмиссии по мере роста мирового оборота (вплоть до 0%) и обновления протокола.</p>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <article class="glass-panel feed-panel">
+          <h3 class="panel-title" data-i18n="activePropsTitle">Предложения на голосовании (x/gov)</h3>
+          <div class="feed-list" id="govProposalsList"></div>
+        </article>
+
+        <article class="glass-panel send-panel">
+          <h3 class="panel-title" data-i18n="govVoteBoxTitle">Отдать голос по предложению</h3>
+          <form id="govVoteForm" class="send-form" novalidate>
+            <div class="field">
+              <label for="govPropIdInput" data-i18n="lblPropId">Номер предложения (Proposal ID)</label>
+              <input id="govPropIdInput" type="number" min="1" step="1" value="1" required>
+            </div>
+            <div class="field">
+              <label for="govOptionSelect" data-i18n="lblVoteChoice">Решение</label>
+              <select id="govOptionSelect" class="crystal-select">
+                <option value="1" data-i18n="optYes">ЗА (VOTE_OPTION_YES)</option>
+                <option value="3" data-i18n="optNo">ПРОТИВ (VOTE_OPTION_NO)</option>
+                <option value="2" data-i18n="optAbstain">ВОЗДЕРЖАЛСЯ (ABSTAIN)</option>
+                <option value="4" data-i18n="optVeto">ВЕТО (NO_WITH_VETO)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-secondary-blue btn-full" id="govVoteSubmitBtn" data-i18n="btnCastVote" data-tip-i18n="tipGovVote">Подписать и отправить голос</button>
+            <div class="tx-result" id="govVoteResult" hidden></div>
+          </form>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: OSMOSIS IBC BRIDGE ==================== -->
+    <section class="view-panel" id="view-bridge" hidden>
+      <div class="section-banner glass-panel">
+        <div>
+          <span class="kicker-tag">IBC-GO V8.8.0 • ICS-20 CROSS-CHAIN DEX</span>
+          <h2 class="banner-title" data-i18n="bridgeHeader">Прямой Межсетевой Мост PlanCoin 2.0 ⇄ Osmosis DEX</h2>
+          <p class="banner-desc" data-i18n="bridgeDesc">Без посредников и централизованных бирж. Отправляйте PLAN напрямую в пул PLAN / USDC на децентрализованной бирже Osmosis с автоматическим возвратом (auto-refund) при таймауте 15 минут.</p>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <article class="glass-panel send-panel">
+          <h3 class="panel-title" data-i18n="ibcFormTitle">Отправить PLAN на биржу Osmosis (IBC)</h3>
+          <form id="ibcTransferForm" class="send-form" novalidate>
+            <div class="field">
+              <div class="label-with-help">
+                <label for="ibcChannelInput" data-i18n="lblIbcChannel">Канал IBC (Source Channel)</label>
+                <button type="button" class="help-dot" data-tip-i18n="tipIbcChannel" aria-label="?">?</button>
+              </div>
+              <input id="ibcChannelInput" type="text" value="channel-0" required>
+            </div>
+            <div class="field">
+              <div class="label-with-help">
+                <label for="ibcOsmoRecipient" data-i18n="lblOsmoAddr">Ваш адрес в сети Osmosis (osmo1...)</label>
+                <button type="button" class="help-dot" data-tip-i18n="tipOsmoAddr" aria-label="?">?</button>
+              </div>
+              <input id="ibcOsmoRecipient" type="text" placeholder="osmo1..." spellcheck="false" required>
+            </div>
+            <div class="field">
+              <label for="ibcAmountInput" data-i18n="lblAmount">Сумма PLAN</label>
+              <div class="input-with-addon">
+                <input id="ibcAmountInput" type="number" step="0.000001" min="0.000001" placeholder="10.00" required>
+                <span class="addon-ticker">PLAN</span>
+              </div>
+            </div>
+            <button type="submit" class="btn-primary-lime btn-full" id="ibcSubmitBtn" data-i18n="btnSendIbc" data-tip-i18n="tipIbcSend">Отправить через мост IBC</button>
+            <div class="tx-result" id="ibcStatusBox" hidden></div>
+          </form>
+        </article>
+
+        <article class="glass-panel feed-panel">
+          <h3 class="panel-title" data-i18n="ibcSpecsTitle">Паспорт биржевой интеграции</h3>
+          <div class="stat-stack">
+            <div class="mini-stat-row"><span class="muted" data-i18n="specTickerLbl">Биржевой тикер:</span> <strong class="mono-num text-lime">PLAN (base: uplan, 10^6)</strong></div>
+            <div class="mini-stat-row"><span class="muted" data-i18n="specStdLbl">Стандарт моста:</span> <strong class="mono-num">Cosmos IBC v8.8.0 / Hermes v1.13</strong></div>
+            <div class="mini-stat-row"><span class="muted" data-i18n="specPairLbl">Основная пара:</span> <strong class="mono-num">PLAN / USDC (Osmosis DEX)</strong></div>
+            <div class="mini-stat-row"><span class="muted" data-i18n="specWalletsLbl">Кошельки:</span> <strong class="mono-num">PlanCoin Web Vault • Keplr • Leap</strong></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: LIVE EXPLORER ==================== -->
+    <section class="view-panel" id="view-explorer" hidden>
+      <!-- Live Network Economics Strip -->
+      <div class="econ-strip" aria-label="Network Economics">
+        <div class="glass-panel econ-card">
+          <span class="econ-label" data-i18n="expTotalSupplyLbl">Всего монет (Total)</span>
+          <strong class="mono-num econ-val" id="expTotalSupply">— PLAN</strong>
+        </div>
+        <div class="glass-panel econ-card">
+          <span class="econ-label" data-i18n="expCircSupplyLbl">В обороте (Circulating)</span>
+          <strong class="mono-num econ-val text-cyan" id="expCircSupply">— PLAN</strong>
+        </div>
+        <div class="glass-panel econ-card">
+          <span class="econ-label" data-i18n="expBondedLbl">В делегировании</span>
+          <strong class="mono-num econ-val text-lime" id="expBondedPct">— %</strong>
+        </div>
+        <div class="glass-panel econ-card">
+          <span class="econ-label" data-i18n="expClaimVaultLbl">Фонд Возврата 2022</span>
+          <strong class="mono-num econ-val" id="expClaimVault">— PLAN</strong>
+        </div>
+      </div>
+
+      <!-- Universal Explorer Search -->
+      <article class="glass-panel explorer-search-panel">
+        <div class="panel-head-row">
+          <h3 class="panel-title" data-i18n="expSearchTitle">Поиск по блокчейну PlanCoin 2.0</h3>
+          <div class="search-quick-chips">
+            <button type="button" class="pct-chip" id="expSearchMyAddrBtn" data-i18n="expQuickMyAddr">Мой адрес</button>
+            <button type="button" class="pct-chip" id="expSearchLastBlockBtn" data-i18n="expQuickLastBlock">Последний блок</button>
+          </div>
+        </div>
+        <form id="explorerSearchForm" class="explorer-search-bar" novalidate>
+          <input id="explorerSearchInput" type="text" spellcheck="false" autocomplete="off" data-i18n-placeholder="expSearchPlaceholder" placeholder="Адрес plan1..., хеш транзакции (64 символа) или номер блока..." required>
+          <button type="submit" class="btn-primary-lime" id="explorerSearchBtn" data-i18n="expSearchBtn">Найти</button>
+        </form>
+
+        <!-- Dynamic Search Result (Receipt / Address / Block) -->
+        <div class="explorer-result-card" id="explorerResultCard" hidden>
+          <div class="explorer-result-head">
+            <h4 id="explorerResultTitle">—</h4>
+            <div class="explorer-result-actions">
+              <button type="button" class="btn-ghost btn-sm" id="explorerShareBtn" data-i18n="expShareBtn">Поделиться ссылкой</button>
+              <button type="button" class="icon-close" id="explorerCloseResultBtn" aria-label="Close">
+                <svg viewBox="0 0 20 20" fill="none"><path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+          </div>
+          <div id="explorerResultBody"></div>
+        </div>
+      </article>
+
+      <!-- Latest Network Transactions -->
+      <article class="glass-panel feed-panel explorer-tx-panel">
+        <div class="panel-head-row">
+          <h3 class="panel-title" data-i18n="expLatestTxsTitle">Последние транзакции сети</h3>
+          <span class="muted small-hint" data-i18n="expClickHint">Нажмите на любую строку для просмотра квитанции</span>
+        </div>
+        <div class="feed-list" id="latestNetworkTxsList"></div>
+      </article>
+
+      <div class="workspace-grid">
+        <article class="glass-panel feed-panel">
+          <h3 class="panel-title" data-i18n="liveBlocksTitle">Живая лента блоков (шаг 5.0 секунд)</h3>
+          <div class="feed-list" id="blockFeedList"></div>
+        </article>
+        <article class="glass-panel feed-panel">
+          <h3 class="panel-title" data-i18n="activeValsTitle">Активные серверы-валидаторы</h3>
+          <div class="feed-list" id="validatorsExplorerList"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" popover="manual" hidden></div>
+  <div id="smartTooltip" class="smart-tooltip" role="tooltip" popover="manual" hidden></div>
+
+  <!-- MODAL 1: WALLET CONNECT / 24 WORDS -->
+  <dialog id="walletDialog" class="crystal-dialog" closedby="any" aria-labelledby="walletDialogTitle">
+    <div class="dialog-head">
+      <h2 id="walletDialogTitle" data-i18n="dlgWalletTitle">Вход в кошелёк PlanCoin 2.0 (PLAN)</h2>
+      <button type="button" class="icon-close" data-close-dialog aria-label="Close">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <div class="dialog-tabs" role="tablist">
+      <button type="button" class="dtab is-active" data-wtab="keplr" data-i18n="wtabKeplr">Keplr / Быстрый</button>
+      <button type="button" class="dtab" data-wtab="create" data-i18n="wtabCreate">Создать (24 слова)</button>
+      <button type="button" class="dtab" data-wtab="import" data-i18n="wtabImport">Войти по словам</button>
+    </div>
+
+    <div class="dtab-panel" data-wpanel="keplr">
+      <p class="dialog-desc" data-i18n="keplrDesc">Подключите расширение Keplr в 1 клик (сеть PlanCoin 2.0 добавится автоматически) либо создайте личный кошелёк из 24 слов. На смартфоне удобно войти через «Быстрый личный кошелёк».</p>
+      <div class="door-stack">
+        <button type="button" class="btn-primary-lime btn-full" id="connectKeplrBtn" data-i18n="btnConnectKeplr">Подключить Keplr в 1 клик</button>
+        <div class="btn-with-help">
+          <button type="button" class="btn-secondary-blue btn-full" id="quickCreateWalletBtn" data-i18n="btnQuickPersonal">Быстрый личный кошелёк (1 клик)</button>
+          <button type="button" class="help-dot" data-tip-i18n="tipQuickWallet" aria-label="?">?</button>
+        </div>
+        <button type="button" class="btn-ghost btn-full" id="unlockSavedBtn" hidden data-i18n="btnUnlockSaved">Открыть сохранённый в браузере кошелёк</button>
+        <button type="button" class="btn-danger-ghost btn-full" id="disconnectBtn" hidden data-i18n="btnDisconnect">Выйти из кошелька</button>
+      </div>
+    </div>
+
+    <div class="dtab-panel" data-wpanel="create" hidden>
+      <p class="dialog-desc" data-i18n="createDesc">Фраза из 24 слов создаётся строго внутри вашего браузера и никогда не уходит на сервер. Обязательно скопируйте и сохраните её!</p>
+      <div class="mnemonic-box" id="generatedMnemonicBox"></div>
+      <div class="mini-stat-row preview-addr-row">
+        <span class="muted" data-i18n="lblPreviewAddr">Адрес:</span>
+        <strong class="mono-num" id="generatedAddrPreview">—</strong>
+      </div>
+      <button type="button" class="btn-ghost btn-full btn-compact-bottom" id="copyMnemonicBtn" data-i18n="btnCopyMnemonic">Скопировать 24 слова</button>
+      <div class="field">
+        <div class="label-with-help">
+          <label for="createPinInput" data-i18n="pinLabel">ПИН-код шифрования AES-GCM (4+ символа)</label>
+          <button type="button" class="help-dot" data-tip-i18n="tipPinVault" aria-label="?">?</button>
+        </div>
+        <input id="createPinInput" type="password" inputmode="numeric" placeholder="1234" autocomplete="new-password">
+      </div>
+      <div class="btn-pair btn-compact-top">
+        <button type="button" class="btn-ghost" id="regenMnemonicBtn" data-i18n="btnRegen">Новые 24 слова</button>
+        <button type="button" class="btn-primary-lime" id="saveGeneratedBtn" data-i18n="btnActivateNew">Сохранить и войти</button>
+      </div>
+    </div>
+
+    <div class="dtab-panel" data-wpanel="import" hidden>
+      <div class="field">
+        <label for="importMnemonicInput" data-i18n="lblMnemonic">Фраза BIP-39 (12 или 24 слова)</label>
+        <textarea id="importMnemonicInput" rows="3" placeholder="word1 word2 word3 ..." spellcheck="false"></textarea>
+      </div>
+      <div class="field btn-compact-top">
+        <div class="label-with-help">
+          <label for="importPinInput" data-i18n="pinOptLabel">ПИН-код для локального шифрования (необязательно)</label>
+          <button type="button" class="help-dot" data-tip-i18n="tipPinVault" aria-label="?">?</button>
+        </div>
+        <input id="importPinInput" type="password" inputmode="numeric" autocomplete="new-password">
+      </div>
+      <button type="button" class="btn-primary-lime btn-full btn-compact-top" id="doImportBtn" data-i18n="btnImportWallet">Войти в кошелёк</button>
+    </div>
+
+    <div class="unlock-box" id="unlockPinRow" hidden>
+      <div class="field btn-compact-top">
+        <label for="unlockPinInput" data-i18n="lblEnterPin">ПИН-код от сохранённого кошелька</label>
+        <input id="unlockPinInput" type="password" inputmode="numeric" placeholder="****" autocomplete="current-password">
+      </div>
+      <button type="button" class="btn-primary-lime btn-full btn-compact-top" id="confirmUnlockBtn" data-i18n="btnUnlock">Расшифровать</button>
+    </div>
+  </dialog>
+
+  <!-- MODAL 2: RECEIVE QR -->
+  <dialog id="receiveDialog" class="crystal-dialog" closedby="any" aria-labelledby="receiveDialogTitle">
+    <div class="dialog-head">
+      <h2 id="receiveDialogTitle" data-i18n="dlgReceiveTitle">Получить PlanCoin 2.0 (PLAN)</h2>
+      <button type="button" class="icon-close" data-close-dialog aria-label="Close">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="qr-stage">
+      <canvas id="receiveQrCanvas" width="220" height="220"></canvas>
+    </div>
+    <p class="mono-full" id="receiveFullAddr">—</p>
+    <button type="button" class="btn-primary-lime btn-full" id="copyReceiveAddrBtn" data-i18n="btnCopyAddr">Скопировать адрес</button>
+  </dialog>
+
+  <!-- MODAL 3: TIER-1 STAKING & UNSTAKING -->
+  <dialog id="stakingDialog" class="crystal-dialog" closedby="any" aria-labelledby="stakingDialogTitle">
+    <div class="dialog-head">
+      <h2 id="stakingDialogTitle" data-i18n="dlgStakingTitle">Тестовое делегирование (Уровень 1)</h2>
+      <button type="button" class="icon-close" data-close-dialog aria-label="Close">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <div class="dialog-tabs" role="tablist">
+      <button type="button" class="dtab is-active" data-stab="delegate" data-i18n="stabDelegate">Включить делегирование</button>
+      <button type="button" class="dtab" data-stab="undelegate" data-i18n="stabUndelegate" data-tip-i18n="tipUnbond21d">Вывести (21 день)</button>
+    </div>
+
+    <div class="field btn-compact-bottom">
+      <label for="stakeValidatorSelect" data-i18n="lblValidator">Валидатор</label>
+      <select id="stakeValidatorSelect" class="crystal-select"></select>
+    </div>
+
+    <form id="stakeForm" class="send-form" data-spanel="delegate" novalidate>
+      <div class="field">
+        <label for="stakeAmount" data-i18n="lblStakeAmt">Сумма для делегирования (от 1 PLAN)</label>
+        <div class="input-with-addon">
+          <input id="stakeAmount" type="number" step="0.000001" min="0.000001" value="50" required>
+          <span class="addon-ticker">PLAN</span>
+          <button type="button" class="addon-max" id="maxStakeBtn">MAX</button>
+        </div>
+        <div class="pct-row" role="group" aria-label="Quick stake">
+          <button type="button" class="pct-chip" data-stake-pct="0.25">25%</button>
+          <button type="button" class="pct-chip" data-stake-pct="0.5">50%</button>
+          <button type="button" class="pct-chip" data-stake-pct="0.75">75%</button>
+          <button type="button" class="pct-chip pct-chip-max" data-stake-pct="1">MAX</button>
+        </div>
+      </div>
+      <div class="stake-calc-box" id="stakeCalcBox">
+        <div class="stake-calc-title" data-i18n="calcTitle">Ориентир по текущей ставке сети:</div>
+        <div class="stake-calc-grid">
+          <div><span class="muted" data-i18n="calcDay">В день</span><strong class="mono-num text-lime" id="calcDayVal">+0.00 PLAN</strong></div>
+          <div><span class="muted" data-i18n="calcMonth">В месяц</span><strong class="mono-num text-lime" id="calcMonthVal">+0.00 PLAN</strong></div>
+          <div><span class="muted" data-i18n="calcYear">За год</span><strong class="mono-num text-cyan" id="calcYearVal">+0.00 PLAN</strong></div>
+        </div>
+      </div>
+      <div class="autoclaim-callout" id="stakeAutoClaimNote" hidden>
+        <svg class="icon-sm" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M10 2L16.5 4.8V9.6C16.5 13.4 13.7 16.5 10 17.8C6.3 16.5 3.5 13.4 3.5 9.6V4.8L10 2Z" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M7.2 10L9.1 11.9L13.1 7.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span id="stakeAutoClaimText"></span>
+      </div>
+      <div class="fee-note">
+        <span data-i18n="feeLabel">Комиссия сети:</span>
+        <strong class="mono-num">0.004 PLAN</strong>
+      </div>
+      <button type="submit" class="btn-primary-lime btn-full" id="stakeSubmitBtn" data-i18n="btnDelegate">Отправить в делегирование</button>
+      <div class="tx-result" id="stakeStatusBox" hidden></div>
+    </form>
+
+    <form id="unstakeForm" class="send-form" data-spanel="undelegate" hidden novalidate>
+      <p class="dialog-desc" data-i18n="unstakeDesc">После запроса на вывод монеты размораживаются в сети ровно 21 день (стандарт безопасности Cosmos), после чего автоматически возвращаются на свободный баланс.</p>
+      <div class="field">
+        <label for="unstakeAmount" data-i18n="lblUnstakeAmt">Сумма вывода из делегирования</label>
+        <div class="input-with-addon">
+          <input id="unstakeAmount" type="number" step="0.000001" min="0.000001" value="10" required>
+          <span class="addon-ticker">PLAN</span>
+          <button type="button" class="addon-max" id="maxUnstakeBtn">MAX</button>
+        </div>
+        <div class="pct-row" role="group" aria-label="Quick unstake">
+          <button type="button" class="pct-chip" data-unstake-pct="0.25">25%</button>
+          <button type="button" class="pct-chip" data-unstake-pct="0.5">50%</button>
+          <button type="button" class="pct-chip" data-unstake-pct="0.75">75%</button>
+          <button type="button" class="pct-chip pct-chip-max" data-unstake-pct="1">MAX</button>
+        </div>
+      </div>
+      <div class="fee-note">
+        <span data-i18n="feeLabel">Комиссия сети:</span>
+        <strong class="mono-num">0.004 PLAN</strong>
+      </div>
+      <button type="submit" class="btn-secondary-blue btn-full" id="unstakeSubmitBtn" data-i18n="btnUndelegate">Начать разморозку (21 дн.)</button>
+      <div class="tx-result" id="unstakeStatusBox" hidden></div>
+    </form>
+  </dialog>
+
+  <!-- MODAL 4: BUILT-IN HELP GUIDE -->
+  <dialog id="helpDialog" class="crystal-dialog crystal-dialog-wide" closedby="any" aria-labelledby="helpDialogTitle">
+    <div class="dialog-head">
+      <h2 id="helpDialogTitle" data-i18n="helpTitle">Справка по кошельку PlanCoin 2.0 (PLAN)</h2>
+      <button type="button" class="icon-close" data-close-dialog aria-label="Close">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <div class="guide-body">
+      <section class="guide-section">
+        <h3 data-i18n="helpS1Title">1. Что это за кошелёк?</h3>
+        <p data-i18n="helpS1Text">Это официальный некастодиальный веб-кошелёк тестовой сети PlanCoin 2.0 (plancoin-2-test-1). Ваши ключи и 24 слова создаются строго внутри вашего браузера и никогда не отправляются на сервер. Сейчас в сети бесплатные тестовые монеты PLAN — мы обкатываем переводы, делегирование и интерфейс перед боевым запуском (mainnet).</p>
+      </section>
+
+      <section class="guide-section">
+        <h3 data-i18n="helpS2Title">2. Как войти (3 способа)</h3>
+        <ul class="guide-list">
+          <li data-i18n="helpS2Li1">Keplr (ПК) — подключает расширение Keplr в 1 клик и сам добавляет сеть PlanCoin 2.0.</li>
+          <li data-i18n="helpS2Li2">Быстрый личный кошелёк (1 клик) — мгновенно создаёт уникальный адрес plan1... прямо в браузере (удобно на iPhone и Android). Сохраните 24 слова во вкладке «Создать (24 слова)»!</li>
+          <li data-i18n="helpS2Li3">Создать (24 слова) + ПИН / Войти по словам — шифрует кошелёк в браузере (AES-GCM) и позволяет переносить адрес между ПК и телефоном.</li>
+        </ul>
+      </section>
+
+      <section class="guide-section">
+        <h3 data-i18n="helpS3Title">3. Что делает каждая вкладка и кнопка</h3>
+        <ul class="guide-list">
+          <li data-i18n="helpS3Li1">Кошелёк — баланс, кнопка «+100 PLAN Кран» (бесплатные тестовые монеты раз в 20 сек), перевод за 5 сек, QR-код получения, история входящих и исходящих операций.</li>
+          <li data-i18n="helpS3Li2">Тестовое делегирование — от 1 PLAN. «Включить делегирование» ставит монеты на валидатор, «Реинвест 1 клик» забирает награды и сразу докладывает в работу, «Забрать награды» переводит их на баланс, «Вывести (21 день)» запускает разморозку.</li>
+          <li data-i18n="helpS3Li3">Возврат 2022 — статус управляемого Фонда Возврата (4 000 000 PLAN в делегировании) и ваш паспорт 1:1.</li>
+          <li data-i18n="helpS3Li4">Голосование — ончейн-голосование (x/gov) по параметрам сети и снижению эмиссии вплоть до 0%.</li>
+          <li data-i18n="helpS3Li5">Биржа Osmosis — форма прямого межсетевого моста IBC (заработает с живым каналом Osmosis после mainnet).</li>
+          <li data-i18n="helpS3Li6">Эксплорер — живые блоки (шаг ровно 5 секунд) и активные серверы-валидаторы.</li>
+        </ul>
+      </section>
+
+      <section class="guide-section">
+        <h3 data-i18n="helpS4Title">4. Частые вопросы (FAQ) и подсказки</h3>
+        <div class="faq-item">
+          <strong data-i18n="helpQ1">Зачем нужна комиссия 0.002–0.005 PLAN?</strong>
+          <p data-i18n="helpA1">Это защита сети от спама: не отправляйте «всё до копейки» в делегирование, всегда оставляйте хотя бы 0.05 PLAN на комиссии.</p>
+        </div>
+        <div class="faq-item">
+          <strong data-i18n="helpQ2">Почему вывод из делегирования идёт 21 день?</strong>
+          <p data-i18n="helpA2">Это мировой стандарт безопасности Cosmos PoS — защищает курс от резкой паники и валидаторов от атак.</p>
+        </div>
+        <div class="faq-item">
+          <strong data-i18n="helpQ3">Как пользоваться подсказками «?»</strong>
+          <p data-i18n="helpA3">На компьютере просто наведите курсор на кнопку или значок «?». На телефоне нажмите на кружок «?» — подсказка откроется прямо поверх экрана.</p>
+        </div>
+        <div class="faq-item">
+          <strong data-i18n="helpQ4">Тестовые монеты перенесутся в боевую сеть?</strong>
+          <p data-i18n="helpA4">Нет, монеты крана нужны только для проверки удобства и поиска ошибок. Настоящие балансы будут начислены в сети mainnet (plancoin-1).</p>
+        </div>
+        <div class="faq-item">
+          <strong data-i18n="helpQ5">Куда деваются награды при новой докладке в делегирование?</strong>
+          <p data-i18n="helpA5">По стандарту Cosmos SDK (x/distribution) при докладке на того же валидатора сеть автоматически выплачивает все накопленные награды на ваш Свободный баланс. Они не пропадают и не сгорают.</p>
+        </div>
+      </section>
+    </div>
+
+    <button type="button" class="btn-primary-lime btn-full btn-compact-top" data-close-dialog data-i18n="btnCloseHelp">Понятно, закрыть</button>
+  </dialog>
+
+  <!-- MODAL 5: BUILT-IN QR SCANNER (CAMERA + IMAGE UPLOAD) -->
+  <dialog id="qrScanDialog" class="crystal-dialog" closedby="any" aria-labelledby="qrScanDialogTitle">
+    <div class="dialog-head">
+      <h2 id="qrScanDialogTitle" data-i18n="dlgQrScanTitle">Сканировать QR получателя</h2>
+      <button type="button" class="icon-close" data-close-dialog aria-label="Close">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="qr-cam-box">
+      <video id="qrVideo" playsinline muted></video>
+      <div class="qr-reticle" aria-hidden="true"></div>
+    </div>
+    <p class="dialog-desc qr-scan-status" id="qrScanStatus" data-i18n="qrScanHint">Наведите камеру на QR-код plan1... или загрузите скриншот из галереи.</p>
+    <input type="file" id="qrFileInput" accept="image/*" hidden>
+    <button type="button" class="btn-secondary-blue btn-full" id="qrUploadImgBtn" data-i18n="btnQrFromImage">Загрузить фото / скриншот с QR</button>
+  </dialog>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
